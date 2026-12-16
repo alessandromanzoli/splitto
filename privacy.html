@@ -11,65 +11,85 @@
 <nav><a href="index.html">← Splitto</a> · <a href="#english">English</a></nav>
 
 <h1>Informativa sulla privacy</h1>
-<p class="muted">Splitto · Ultimo aggiornamento: 11 novembre 2026</p>
 
-<p>Splitto è un'app per dividere le spese tra amici, coinquilini e compagni di viaggio. Questa pagina spiega quali dati usa l'app, dove vengono salvati e chi può vederli.</p>
+<p class="muted">Splitto · Ultimo aggiornamento: 15 dicembre 2026</p>
+
+<p>Splitto è un'app per dividere le spese tra amici, coinquilini e compagni di viaggio. Questa pagina spiega quali dati usa l'app, dove vengono salvati e chi può vederli. Vale per l'app per iPhone e per quella per Android.</p>
 
 <h2>In breve</h2>
 <ul>
-<li>L'app non ha un server proprio, non mostra pubblicità e non traccia gli utenti.</li>
-<li>Gruppi, nomi, foto delle persone e spese sono salvati sul tuo iPhone e nel tuo account iCloud.</li>
-<li>Un gruppo lo vedono solo le persone a cui mandi il link di invito.</li>
+<li>Gruppi, nomi, foto delle persone e spese sono salvati sul tuo telefono. Un gruppo che non condividi con nessuno non esce dal telefono.</li>
+<li>Quando inviti qualcuno, quel gruppo viene copiato su un server in Europa (Firebase, di Google), così tutti vedono le stesse spese. Lo leggono e lo modificano solo le persone entrate nel gruppo.</li>
+<li>Lo sviluppatore gestisce il server e può tecnicamente accedere ai gruppi condivisi. Non li usa per altri scopi e non li vende né li cede a nessuno.</li>
+<li>Non serve creare un account, non c'è pubblicità e non c'è tracciamento.</li>
 <li>La fotocamera serve solo a leggere uno scontrino: la foto resta sul telefono e non viene salvata.</li>
-<li>Per le notifiche dei gruppi condivisi, un breve avviso cifrato passa per pochi giorni dal database pubblico di iCloud dell'app: solo i membri del gruppo possono leggerlo.</li>
 </ul>
 
-<h2>Dati salvati sul dispositivo e in iCloud</h2>
-<p>I gruppi che crei (nome del gruppo, nomi ed eventuali foto delle persone, spese con importo, data, categoria e quote, valuta) sono salvati sul tuo iPhone. Se hai iCloud attivo, vengono sincronizzati anche nel tuo account iCloud privato tramite il servizio CloudKit di Apple, così li ritrovi sugli altri tuoi dispositivi.</p>
-<p>Lo sviluppatore non ha accesso al tuo iCloud privato e non può leggere questi dati.</p>
+<h2>Dati salvati sul tuo telefono</h2>
+<p>I gruppi che crei (nome del gruppo, nomi ed eventuali foto delle persone, spese con descrizione, importo, data, categoria e quote, valuta) sono salvati sul tuo telefono. Finché non inviti nessuno restano solo lì: l'app non li copia su nessun server. Fanno parte del backup del telefono, se lo hai attivo (iCloud o computer su iPhone, il tuo account Google su Android): su un telefono nuovo li ritrovi ripristinando il backup. Quel backup è gestito da Apple o da Google con il tuo account, non dallo sviluppatore.</p>
 
 <h2>Gruppi condivisi</h2>
-<p>Quando inviti qualcuno con il link, le persone che lo aprono possono vedere e modificare quel gruppo. Chiunque riceva il link può entrare: condividilo solo con chi vuoi. Puoi togliere partecipanti o smettere di condividere in qualsiasi momento dalla schermata di condivisione.</p>
-<p>I dati di un gruppo condiviso restano nell'iCloud di chi l'ha creato e sono visibili solo ai partecipanti. Per sapere quale persona del gruppo sei, l'app salva nel gruppo un identificativo anonimo del tuo account iCloud, fornito da Apple e diverso per ogni app.</p>
+<p>Quando inviti qualcuno, il gruppo viene copiato su un server: nome e valuta del gruppo, nomi ed eventuali foto delle persone, spese (descrizione, importo, data, categoria, chi ha pagato e per chi). Il server è Cloud Firestore, un servizio di Firebase (Google), e i dati stanno in un centro dati in Belgio.</p>
+
+<p>Un gruppo lo possono leggere e modificare solo i telefoni entrati con il link o con il codice di invito. Chiunque riceva il link o il codice può entrare: mandali solo a chi vuoi. Chi ha creato il gruppo può togliere un telefono (il codice di invito cambia) o eliminare il gruppo; gli altri possono uscire quando vogliono.</p>
+
+<p>Sul server i dati dei gruppi non sono cifrati con una chiave che hanno solo i partecipanti. Lo sviluppatore, che gestisce il server, e Google, che lo ospita, possono quindi tecnicamente accedervi. Lo sviluppatore non li consulta, salvo che serva per risolvere un problema che hai segnalato o per rispettare un obbligo di legge.</p>
+
+<h2>Nessun account, un identificativo anonimo</h2>
+<p>L'app non chiede nome, email o password. Alla prima apertura il server (Firebase Authentication) dà al tuo telefono un identificativo anonimo, scelto a caso. Serve a riconoscere il telefono nei gruppi condivisi: sta nell'elenco dei telefoni che possono aprire il gruppo e accanto al nome che scegli in «Chi sei?».</p>
+
+<p>Ogni dispositivo ha il suo identificativo: se usi due dispositivi, per il server sono due persone diverse. Per avere lo stesso gruppo su entrambi, entra dal secondo con il codice di invito.</p>
 
 <h2>Foto delle persone</h2>
-<p>Puoi scegliere una foto per ogni persona di un gruppo. La scegli con il selettore di foto di iOS: l'app riceve solo la foto che scegli e non ha accesso al resto della tua libreria. La foto viene ridotta a una piccola immagine quadrata e salvata nel gruppo insieme al nome: la vedono i partecipanti di quel gruppo e nessun altro. Puoi toglierla in qualsiasi momento da «Nome e persone».</p>
+<p>Puoi scegliere una foto per ogni persona di un gruppo. La scegli con il selettore di foto del telefono: l'app riceve solo la foto che scegli e non ha accesso al resto della tua libreria. La foto viene ridotta a una piccola immagine quadrata e salvata nel gruppo insieme al nome. Se il gruppo è condiviso va sul server con il resto del gruppo, e la vedono i partecipanti di quel gruppo. Puoi toglierla in qualsiasi momento dalla schermata del gruppo.</p>
 
 <h2>Scontrini e fotocamera</h2>
-<p>Quando tocchi «Scansiona scontrino», l'app usa la fotocamera per leggere importo, negozio e data. Il testo viene riconosciuto sul tuo iPhone: la foto non viene salvata e non viene mandata da nessuna parte, né allo sviluppatore né ad Apple. Il permesso per la fotocamera viene chiesto solo la prima volta che usi questa funzione e puoi revocarlo nelle impostazioni di iOS, alla voce Splitto.</p>
+<p>Su iPhone, quando tocchi «Scansiona scontrino», l'app usa la fotocamera per leggere importo, negozio e data. Il testo viene riconosciuto sul tuo iPhone: la foto non viene salvata e non viene mandata da nessuna parte. Il permesso per la fotocamera viene chiesto solo la prima volta che usi questa funzione e puoi revocarlo nelle impostazioni di iOS, alla voce Splitto.</p>
 
 <h2>Notifiche</h2>
-<p>Quando qualcuno aggiunge, modifica o elimina una spesa, entra nel gruppo o segna un rimborso, gli altri membri ricevono una notifica. Per poterla recapitare anche ad app chiusa, l'app salva nel database pubblico di CloudKit un breve avviso con:</p>
+<p>Quando qualcuno aggiunge, modifica o elimina una spesa, entra nel gruppo o segna un rimborso, gli altri telefoni del gruppo ricevono una notifica. Funziona così:</p>
 <ul>
-<li>il contenuto della notifica (nome del gruppo, autore, descrizione e importo della spesa), cifrato con una chiave che hanno solo i membri del gruppo: né lo sviluppatore né altri possono leggerlo;</li>
-<li>in chiaro, l'identificativo anonimo iCloud di chi ha fatto la modifica e, per i rimborsi e i promemoria, di chi li riceve;</li>
-<li>l'identificativo del gruppo e la data.</li>
+<li>per ricevere le notifiche, il tuo telefono ha un indirizzo tecnico dato da Firebase Cloud Messaging, il servizio di notifiche di Google. L'app lo salva sul server accanto al tuo identificativo anonimo. Per funzionare, il servizio di Google registra anche modello del dispositivo, lingua, fuso orario, versione del sistema e versione dell'app;</li>
+<li>il contenuto dell'avviso (nome del gruppo, autore, descrizione e importo della spesa) viene cifrato sul telefono con una chiave del gruppo e consegnato a un piccolo programma dello sviluppatore, ospitato da Cloudflare. Il programma controlla che chi manda l'avviso faccia parte del gruppo e lo passa a Firebase Cloud Messaging, che lo recapita al telefono (sugli iPhone attraverso il servizio di notifiche di Apple);</li>
+<li>il programma non conserva gli avvisi. Cloudflare e Apple vedono solo dati cifrati. La chiave sta nel gruppo, sul server.</li>
 </ul>
-<p>Il testo viene decifrato e mostrato nella tua lingua solo sui dispositivi dei membri. Gli avvisi vengono cancellati dopo circa 3 giorni, alla prima riapertura dell'app da parte di chi li ha mandati (solo l'autore può cancellarli), e subito se l'autore usa «Elimina tutti i dati». Servono solo a far arrivare la notifica e non vengono usati per nessun altro scopo. Puoi disattivare le notifiche in qualsiasi momento in Impostazioni › Notifiche › Splitto.</p>
-<p>Con la campanella accanto a un pagamento puoi mandare un promemoria a chi deve ancora pagare: viaggia come gli altri avvisi, con importo e nomi cifrati, ed è indirizzato solo a quella persona. Per lo stesso pagamento ne parte al massimo uno al giorno.</p>
+
+<p>Il testo viene decifrato e mostrato nella tua lingua sul telefono di chi lo riceve. Puoi disattivare le notifiche in qualsiasi momento nelle impostazioni del telefono, alla voce Notifiche.</p>
+
+<p>Con la campanella accanto a un pagamento puoi mandare un promemoria a chi deve ancora pagare: viaggia come gli altri avvisi, con importo e nomi cifrati, ed è indirizzato solo a quella persona.</p>
+
+<h2>Link e codici di invito</h2>
+<p>Quando inviti qualcuno, l'app crea un codice di 8 caratteri e un link che lo contiene. Il link porta a una pagina del sito degli inviti, ospitato da Firebase Hosting: se l'app è installata si apre Splitto, altrimenti la pagina rimanda allo store del tuo telefono (App Store o Google Play). Il codice sta nella parte del link dopo «#», che non viene mandata al sito. Come ogni sito, quello degli inviti riceve l'indirizzo IP di chi lo apre.</p>
+
+<p>Sul server l'invito sta sotto un nome ricavato dal codice con un calcolo volutamente lento: chi non conosce il codice non può risalire ai codici validi. Il codice lo vedono i partecipanti del gruppo. Cambia quando chi ha creato il gruppo toglie un telefono e smette di funzionare quando il gruppo viene eliminato.</p>
 
 <h2>Widget</h2>
-<p>Per mostrare il saldo sulla schermata Home, l'app salva sul tuo iPhone un riassunto dei gruppi (nomi, importi e una copia ridotta delle foto) in uno spazio che condivide solo con il proprio widget. Il riassunto non lascia il dispositivo. Tieni presente che chi guarda il tuo schermo vede quello che il widget mostra.</p>
-
-<h2>Codici di invito</h2>
-<p>Quando inviti qualcuno, l'app crea un codice di 8 caratteri. Nel database pubblico di CloudKit non vengono salvati né il codice né il link in chiaro: c'è un record il cui nome è ricavato dal codice e che contiene il link di invito di iCloud e l'identificativo del gruppo cifrati con una chiave ricavata anch'essa dal codice. Chi conosce il codice può entrare nel gruppo, come con il link; chi non lo conosce vede solo dati cifrati. Il codice viene cancellato quando chi ha creato il gruppo lo elimina; se il proprietario smette di condividere il gruppo, il codice non porta più da nessuna parte.</p>
+<p>Su iPhone, per mostrare il saldo sulla schermata Home, l'app salva sul telefono un riassunto dei gruppi (nomi, importi e una copia ridotta delle foto) in uno spazio che condivide solo con il proprio widget. Il riassunto non lascia il dispositivo. Tieni presente che chi guarda il tuo schermo vede quello che il widget mostra.</p>
 
 <h2>Cosa l'app non fa</h2>
 <ul>
 <li>Non vende né cede dati a terzi.</li>
 <li>Non usa strumenti di analisi, pubblicità o tracciamento.</li>
-<li>Non chiede di creare un account: usa solo l'iCloud già presente sul tuo iPhone.</li>
+<li>Non chiede di creare un account.</li>
 </ul>
 
-<h2>Cancellare i dati</h2>
+<h2>Quanto restano i dati e come cancellarli</h2>
 <ul>
-<li>Nell'app, in Impostazioni › Privacy › Elimina tutti i dati, cancelli i tuoi gruppi da questo iPhone e da iCloud, esci dai gruppi condivisi da altri e cancelli gli avvisi che hai mandato e le iscrizioni alle notifiche. Per i gruppi condivisi serve la connessione: se manca, l'app ti avvisa che non tutto è stato eliminato.</li>
-<li>Puoi eliminare un singolo gruppo o uscirne dal menu del gruppo.</li>
-<li>Disinstallando l'app i dati restano nel tuo iCloud finché non li elimini da Impostazioni › [il tuo nome] › iCloud › Gestisci spazio.</li>
+<li>Un gruppo condiviso resta sul server finché chi l'ha creato non lo elimina.</li>
+<li>Se elimini un gruppo che hai creato, viene cancellato dal server; gli altri ne tengono una copia sul proprio telefono, non più condivisa. Se esci da un gruppo di un altro, il tuo telefono viene tolto dal gruppo; le spese che avevi inserito restano agli altri.</li>
+<li>Nell'app, in Impostazioni &gt; Privacy e dati &gt; Elimina tutti i dati, cancelli i tuoi gruppi dal telefono e dal server, esci dai gruppi condivisi da altri e cancelli dal server il tuo identificativo anonimo e l'indirizzo per le notifiche. Serve la connessione: se manca, l'app ti avvisa.</li>
+<li>Se disinstalli l'app senza usare «Elimina tutti i dati», i gruppi che avevi condiviso restano sul server. Per farli cancellare scrivi all'indirizzo qui sotto, indicando il codice di invito del gruppo.</li>
 </ul>
 
-<h2>Servizi di Apple</h2>
-<p>L'app usa iCloud e CloudKit di Apple per salvare e sincronizzare i dati e per le notifiche. Il trattamento da parte di Apple è regolato dall'<a href="https://www.apple.com/legal/privacy/">informativa sulla privacy di Apple</a>.</p>
+<h2>Chi tratta i dati</h2>
+<p>Il titolare del trattamento è lo sviluppatore dell'app, Alessandro Manzoli. I dati servono solo a far funzionare i gruppi condivisi e le notifiche. Per questo lo sviluppatore usa questi fornitori:</p>
+<ul>
+<li>Google (Firebase): Cloud Firestore per i gruppi condivisi, con i dati in Belgio; Firebase Authentication per l'identificativo anonimo; Firebase Cloud Messaging per le notifiche; Firebase Hosting per la pagina degli inviti. Authentication e Cloud Messaging possono trattare i dati anche fuori dall'Unione Europea. Informazioni: <a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></li>
+<li>Cloudflare: ospita il programma che inoltra le notifiche. Informazioni: <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></li>
+<li>Apple: recapita le notifiche agli iPhone. Informazioni: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li>
+</ul>
+
+<p>Puoi chiedere in qualsiasi momento una copia o la cancellazione dei tuoi dati scrivendo all'indirizzo qui sotto. Hai anche il diritto di rivolgerti al Garante per la protezione dei dati personali.</p>
 
 <h2>Contatti</h2>
 <p>Per domande su questa informativa: <a href="mailto:alesaandro.manzoli@gmail.com">alesaandro.manzoli@gmail.com</a></p>
@@ -77,48 +97,85 @@
 <hr>
 
 <h1 id="english">Privacy Policy</h1>
-<p class="muted">Splitto · Last updated: November 11, 2026</p>
 
-<p>Splitto helps friends, roommates and travel companions split expenses. This page explains what data the app uses, where it is stored, and who can see it.</p>
+<p class="muted">Splitto · Last updated: December 15, 2026</p>
+
+<p>Splitto helps friends, roommates and travel companions split expenses. This page explains what data the app uses, where it is stored, and who can see it. It applies to both the iPhone app and the Android app.</p>
 
 <h2>Summary</h2>
 <ul>
-<li>The app has no server of its own, shows no ads and does not track users.</li>
-<li>Groups, names, people's photos and expenses are stored on your iPhone and in your iCloud account.</li>
-<li>A group is visible only to the people you send the invitation link to.</li>
-<li>The camera is used only to read a receipt: the photo stays on the phone and is not saved.</li>
-<li>For shared-group notifications, a short encrypted notice is stored for a few days in the app's public iCloud database: only group members can read it.</li>
+<li>Groups, names, people's photos and expenses are stored on your phone. A group you don't share with anyone never leaves your phone.</li>
+<li>When you invite someone, that group is copied to a server in Europe (Firebase, by Google), so everyone sees the same expenses. Only the people who joined the group can read and edit it.</li>
+<li>The developer runs the server and can technically access shared groups. He does not use them for any other purpose and does not sell or share them.</li>
+<li>No account to create, no ads, no tracking.</li>
+<li>The camera is only used to read a receipt: the photo stays on your phone and is not saved.</li>
 </ul>
 
-<h2>Data on your device and in iCloud</h2>
-<p>Groups you create (group name, people's names and optional photos, expenses with amount, date, category and shares, currency) are stored on your iPhone and, if iCloud is on, synced to your private iCloud account through Apple's CloudKit service. The developer has no access to your private iCloud data.</p>
+<h2>Data on your phone</h2>
+<p>Groups you create (group name, people's names and optional photos, expenses with description, amount, date, category and shares, currency) are stored on your phone. Until you invite someone they stay there: the app does not copy them to any server. They are part of your phone's backup, if you have one (iCloud or a computer on iPhone, your Google account on Android): on a new phone you get them back by restoring the backup. That backup is handled by Apple or Google under your own account, not by the developer.</p>
 
 <h2>Shared groups</h2>
-<p>When you invite someone with the link, anyone who opens it can view and edit that group. Share it only with people you trust; you can remove participants or stop sharing at any time. Shared-group data stays in the creator's iCloud and is visible only to participants. To know which group member you are, the app stores an anonymous, app-specific iCloud identifier provided by Apple.</p>
+<p>When you invite someone, the group is copied to a server: the group's name and currency, people's names and optional photos, and expenses (description, amount, date, category, who paid and for whom). The server is Cloud Firestore, a Firebase (Google) service, and the data is stored in a data center in Belgium.</p>
+
+<p>A group can be read and edited only by the phones that joined with the invite link or code. Anyone who receives the link or the code can join: send them only to people you trust. The person who created the group can remove a phone (the invite code then changes) or delete the group; the others can leave at any time.</p>
+
+<p>On the server, group data is not encrypted with a key that only the participants hold. The developer, who runs the server, and Google, which hosts it, can therefore technically access it. The developer does not look at it unless that is needed to fix a problem you reported or to comply with a legal obligation.</p>
+
+<h2>No account, an anonymous identifier</h2>
+<p>The app does not ask for your name, email or password. The first time you open it, the server (Firebase Authentication) gives your phone a random anonymous identifier. It is used to recognize the phone in shared groups: it is stored in the list of phones that can open the group and next to the name you pick in "Who are you?".</p>
+
+<p>Each device has its own identifier: if you use two devices, the server sees two different people. To have the same group on both, join from the second one with the invite code.</p>
 
 <h2>People's photos</h2>
-<p>You can choose a photo for each person in a group. You pick it with the iOS photo picker: the app only receives the photo you choose and has no access to the rest of your library. The photo is reduced to a small square image and stored in the group with the name: it is visible to that group's participants and no one else. You can remove it at any time from “Name and People”.</p>
+<p>You can choose a photo for each person in a group. You pick it with your phone's photo picker: the app only receives the photo you choose and has no access to the rest of your library. The photo is reduced to a small square image and stored in the group with the person's name. If the group is shared, it goes to the server with the rest of the group, and the participants of that group can see it. You can remove it at any time from the group screen.</p>
 
 <h2>Receipts and camera</h2>
-<p>When you tap “Scan Receipt”, the app uses the camera to read the amount, shop and date. The text is recognised on your iPhone: the photo is not saved and is not sent anywhere, neither to the developer nor to Apple. Camera permission is requested only the first time you use this feature, and you can revoke it in the iOS Settings, under Splitto.</p>
+<p>On iPhone, when you tap "Scan Receipt", the app uses the camera to read the amount, shop and date. The text is recognized on your iPhone: the photo is not saved and is not sent anywhere. Camera permission is requested only the first time you use this feature, and you can revoke it in iOS Settings under Splitto.</p>
 
 <h2>Notifications</h2>
-<p>When someone adds, edits or deletes an expense, joins the group or records a refund, the other members get a notification. To deliver it even when the app is closed, the app stores a short notice in the CloudKit public database containing the notification content (group name, author, expense description and amount), encrypted with a key that only the group's members have, so neither the developer nor anyone else can read it; plus, unencrypted, the anonymous iCloud identifier of the author and, for refunds and reminders, of the recipient, the group identifier and the date. The text is decrypted and shown in your language only on the members' devices. Notices are deleted after about 3 days, the next time their author opens the app (only the author can delete them), and immediately if the author uses “Delete All Data”. They are used only to deliver notifications. You can turn notifications off in Settings › Notifications › Splitto. With the bell next to a payment you can send a reminder to the person who still has to pay: it travels like the other notices, with amount and names encrypted, and is addressed only to that person. At most one reminder a day is sent for the same payment.</p>
+<p>When someone adds, edits or deletes an expense, joins the group or records a refund, the other phones in the group get a notification. This is how it works:</p>
+<ul>
+<li>to receive notifications, your phone has a technical address issued by Firebase Cloud Messaging, Google's notification service. The app stores it on the server next to your anonymous identifier. To work, Google's service also records the device model, language, time zone, system version and app version;</li>
+<li>the content of the notification (group name, author, expense description and amount) is encrypted on the phone with a key that belongs to the group and handed to a small program run by the developer and hosted by Cloudflare. The program checks that the sender belongs to the group and passes the notification to Firebase Cloud Messaging, which delivers it to the phone (on iPhones through Apple's notification service);</li>
+<li>the program does not keep notifications. Cloudflare and Apple only see encrypted data. The key is stored in the group, on the server.</li>
+</ul>
+
+<p>The text is decrypted and shown in your language on the phone that receives it. You can turn notifications off at any time in your phone's settings, under Notifications.</p>
+
+<p>With the bell next to a payment you can send a reminder to the person who still has to pay: it travels like the other notifications, with the amount and names encrypted, and is addressed only to that person.</p>
+
+<h2>Invite links and codes</h2>
+<p>When you invite someone, the app creates an 8-character code and a link that contains it. The link leads to a page on the invite site, hosted by Firebase Hosting: if the app is installed, Splitto opens; otherwise the page points to your phone's store (App Store or Google Play). The code is in the part of the link after "#", which is not sent to the site. Like any website, the invite site receives the IP address of whoever opens it.</p>
+
+<p>On the server the invite is stored under a name derived from the code with a deliberately slow computation: someone who does not know the code cannot work out the valid codes. The participants of the group can see the code. It changes when the person who created the group removes a phone, and it stops working when the group is deleted.</p>
 
 <h2>Widget</h2>
-<p>To show the balance on the Home Screen, the app saves a summary of your groups on your iPhone (names, amounts and a reduced copy of the photos) in a space it shares only with its own widget. The summary never leaves the device. Keep in mind that anyone looking at your screen sees what the widget shows.</p>
-
-<h2>Invite codes</h2>
-<p>When you invite someone, the app creates an 8-character code. Neither the code nor the link is stored in plain form in the CloudKit public database: there is a record whose name is derived from the code and which holds the iCloud invitation link and the group identifier encrypted with a key that is also derived from the code. Anyone who knows the code can join the group, just like with the link; anyone who doesn't sees only encrypted data. The code is deleted when the group's creator deletes the group; if the owner stops sharing, the code no longer leads anywhere.</p>
+<p>On iPhone, to show the balance on the Home Screen, the app stores a summary of your groups (names, amounts and a reduced copy of the photos) on the phone, in a space shared only with its own widget. The summary never leaves the device. Keep in mind that anyone who looks at your screen sees what the widget shows.</p>
 
 <h2>What the app does not do</h2>
-<p>It does not sell or share data with third parties, does not use analytics, advertising or tracking, and does not require an account beyond the iCloud account on your iPhone.</p>
+<ul>
+<li>It does not sell or share data with third parties.</li>
+<li>It does not use analytics, advertising or tracking.</li>
+<li>It does not require an account.</li>
+</ul>
 
-<h2>Deleting your data</h2>
-<p>Use Settings › Privacy › Delete all data in the app, or delete/leave a single group from its menu. Data in your iCloud can also be removed from Settings › [your name] › iCloud › Manage Storage.</p>
+<h2>How long data is kept and how to delete it</h2>
+<ul>
+<li>A shared group stays on the server until the person who created it deletes it.</li>
+<li>If you delete a group you created, it is deleted from the server; the others keep a copy on their own phones, no longer shared. If you leave someone else's group, your phone is removed from the group; the expenses you added stay with the others.</li>
+<li>In the app, Settings &gt; Privacy &amp; Data &gt; Delete All Data deletes your groups from the phone and from the server, leaves the groups shared by others, and deletes your anonymous identifier and your notification address from the server. It needs a connection: if there is none, the app tells you.</li>
+<li>If you uninstall the app without using "Delete All Data", the groups you shared stay on the server. To have them deleted, write to the address below and include the group's invite code.</li>
+</ul>
 
-<h2>Apple services</h2>
-<p>The app uses Apple's iCloud and CloudKit. Apple's processing is governed by <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</p>
+<h2>Who processes the data</h2>
+<p>The data controller is the developer of the app, Alessandro Manzoli. The data is used only to make shared groups and notifications work. For this the developer uses these providers:</p>
+<ul>
+<li>Google (Firebase): Cloud Firestore for shared groups, with data stored in Belgium; Firebase Authentication for the anonymous identifier; Firebase Cloud Messaging for notifications; Firebase Hosting for the invite page. Authentication and Cloud Messaging may process data outside the European Union. Details: <a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></li>
+<li>Cloudflare: hosts the program that forwards notifications. Details: <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></li>
+<li>Apple: delivers notifications to iPhones. Details: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li>
+</ul>
+
+<p>You can ask for a copy of your data or for its deletion at any time by writing to the address below. You also have the right to lodge a complaint with your data protection authority.</p>
 
 <h2>Contact</h2>
 <p><a href="mailto:alesaandro.manzoli@gmail.com">alesaandro.manzoli@gmail.com</a></p>
